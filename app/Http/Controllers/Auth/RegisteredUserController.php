@@ -43,6 +43,13 @@ class RegisteredUserController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
+        // Atribui o papel baseado no número de usuários (o primeiro é super-admin)
+        if (User::count() === 1) {
+            $user->assignRole('super-admin');
+        } else {
+            $user->assignRole('agency-admin');
+        }
+
         event(new Registered($user));
 
         Auth::login($user);

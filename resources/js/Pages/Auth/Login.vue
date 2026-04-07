@@ -31,69 +31,91 @@ const submit = () => {
 
 <template>
     <GuestLayout>
-        <Head title="Log in" />
+        <Head title="Acesso Social Tracker" />
 
-        <div v-if="status" class="mb-4 text-sm font-medium text-green-600">
+        <div class="mb-8 text-center">
+            <h1 class="text-3xl font-extrabold tracking-tight text-white">Bem-vindo de volta</h1>
+            <p class="mt-2 text-slate-400">Entre na sua conta para continuar monitorando.</p>
+        </div>
+
+        <div v-if="status" class="mb-4 rounded-xl bg-emerald-500/10 p-4 text-sm font-medium text-emerald-400 border border-emerald-500/20">
             {{ status }}
         </div>
 
-        <form @submit.prevent="submit">
+        <form @submit.prevent="submit" class="space-y-6">
             <div>
-                <InputLabel for="email" value="Email" />
+                <InputLabel for="email" value="Seu E-mail" />
 
-                <TextInput
-                    id="email"
-                    type="email"
-                    class="mt-1 block w-full"
-                    v-model="form.email"
-                    required
-                    autofocus
-                    autocomplete="username"
-                />
+                <div class="mt-1 relative">
+                    <TextInput
+                        id="email"
+                        type="email"
+                        class="block w-full"
+                        v-model="form.email"
+                        required
+                        autofocus
+                        autocomplete="username"
+                        placeholder="exemplo@agencia.com"
+                    />
+                </div>
 
                 <InputError class="mt-2" :message="form.errors.email" />
             </div>
 
-            <div class="mt-4">
-                <InputLabel for="password" value="Password" />
+            <div>
+                <div class="flex items-center justify-between">
+                    <InputLabel for="password" value="Sua Senha" />
+                    <Link
+                        v-if="canResetPassword"
+                        :href="route('password.request')"
+                        class="text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors"
+                    >
+                        Esqueceu a senha?
+                    </Link>
+                </div>
 
-                <TextInput
-                    id="password"
-                    type="password"
-                    class="mt-1 block w-full"
-                    v-model="form.password"
-                    required
-                    autocomplete="current-password"
-                />
+                <div class="mt-1">
+                    <TextInput
+                        id="password"
+                        type="password"
+                        class="block w-full"
+                        v-model="form.password"
+                        required
+                        autocomplete="current-password"
+                        placeholder="••••••••"
+                    />
+                </div>
 
                 <InputError class="mt-2" :message="form.errors.password" />
             </div>
 
-            <div class="mt-4 block">
-                <label class="flex items-center">
+            <div class="flex items-center justify-between">
+                <label class="flex items-center cursor-pointer group">
                     <Checkbox name="remember" v-model:checked="form.remember" />
-                    <span class="ms-2 text-sm text-gray-600 dark:text-gray-400"
-                        >Remember me</span
-                    >
+                    <span class="ms-2 text-sm text-slate-400 group-hover:text-slate-300 transition-colors">Lembrar-me</span>
                 </label>
             </div>
 
-            <div class="mt-4 flex items-center justify-end">
-                <Link
-                    v-if="canResetPassword"
-                    :href="route('password.request')"
-                    class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:text-gray-400 dark:hover:text-gray-100 dark:focus:ring-offset-gray-800"
-                >
-                    Forgot your password?
-                </Link>
-
+            <div class="pt-2">
                 <PrimaryButton
-                    class="ms-4"
-                    :class="{ 'opacity-25': form.processing }"
+                    class="w-full"
+                    :class="{ 'opacity-50 cursor-not-allowed': form.processing }"
                     :disabled="form.processing"
                 >
-                    Log in
+                    Entrar no Painel
                 </PrimaryButton>
+            </div>
+
+            <div class="text-center pt-4">
+                <p class="text-sm text-slate-400">
+                    Ainda não tem conta?
+                    <Link
+                        :href="route('register')"
+                        class="font-bold text-blue-400 hover:text-blue-300 transition-colors ml-1"
+                    >
+                        Cadastre-se agora
+                    </Link>
+                </p>
             </div>
         </form>
     </GuestLayout>

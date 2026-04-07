@@ -22,91 +22,108 @@ const submit = () => {
 
 <template>
     <GuestLayout>
-        <Head title="Register" />
+        <Head title="Criar Conta - Social Tracker" />
 
-        <form @submit.prevent="submit">
+        <div class="mb-8 text-center">
+            <h1 class="text-3xl font-extrabold tracking-tight text-white">Criar sua conta</h1>
+            <p class="mt-2 text-slate-400">Junte-se a nós e comece a rastrear resultados.</p>
+        </div>
+
+        <form @submit.prevent="submit" class="space-y-6">
             <div>
-                <InputLabel for="name" value="Name" />
+                <InputLabel for="name" value="Nome Completo" />
 
-                <TextInput
-                    id="name"
-                    type="text"
-                    class="mt-1 block w-full"
-                    v-model="form.name"
-                    required
-                    autofocus
-                    autocomplete="name"
-                />
+                <div class="mt-1">
+                    <TextInput
+                        id="name"
+                        type="text"
+                        class="block w-full"
+                        v-model="form.name"
+                        required
+                        autofocus
+                        autocomplete="name"
+                        placeholder="Como podemos te chamar?"
+                    />
+                </div>
 
                 <InputError class="mt-2" :message="form.errors.name" />
             </div>
 
-            <div class="mt-4">
-                <InputLabel for="email" value="Email" />
+            <div>
+                <InputLabel for="email" value="Seu melhor E-mail" />
 
-                <TextInput
-                    id="email"
-                    type="email"
-                    class="mt-1 block w-full"
-                    v-model="form.email"
-                    required
-                    autocomplete="username"
-                />
+                <div class="mt-1">
+                    <TextInput
+                        id="email"
+                        type="email"
+                        class="block w-full"
+                        v-model="form.email"
+                        required
+                        autocomplete="username"
+                        placeholder="seu@trabalho.com"
+                    />
+                </div>
 
                 <InputError class="mt-2" :message="form.errors.email" />
             </div>
 
-            <div class="mt-4">
-                <InputLabel for="password" value="Password" />
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <InputLabel for="password" value="Senha" />
+                    <div class="mt-1">
+                        <TextInput
+                            id="password"
+                            type="password"
+                            class="block w-full"
+                            v-model="form.password"
+                            required
+                            autocomplete="new-password"
+                            placeholder="••••••••"
+                        />
+                    </div>
+                </div>
 
-                <TextInput
-                    id="password"
-                    type="password"
-                    class="mt-1 block w-full"
-                    v-model="form.password"
-                    required
-                    autocomplete="new-password"
-                />
-
-                <InputError class="mt-2" :message="form.errors.password" />
+                <div>
+                    <InputLabel for="password_confirmation" value="Confirmar Senha" />
+                    <div class="mt-1">
+                        <TextInput
+                            id="password_confirmation"
+                            type="password"
+                            class="block w-full"
+                            v-model="form.password_confirmation"
+                            required
+                            autocomplete="new-password"
+                            placeholder="••••••••"
+                        />
+                    </div>
+                </div>
+            </div>
+            
+            <div v-if="form.errors.password || form.errors.password_confirmation" class="mt-2">
+                <InputError :message="form.errors.password" />
+                <InputError :message="form.errors.password_confirmation" />
             </div>
 
-            <div class="mt-4">
-                <InputLabel
-                    for="password_confirmation"
-                    value="Confirm Password"
-                />
-
-                <TextInput
-                    id="password_confirmation"
-                    type="password"
-                    class="mt-1 block w-full"
-                    v-model="form.password_confirmation"
-                    required
-                    autocomplete="new-password"
-                />
-
-                <InputError
-                    class="mt-2"
-                    :message="form.errors.password_confirmation"
-                />
-            </div>
-
-            <div class="mt-4 flex items-center justify-end">
-                <Link
-                    :href="route('login')"
-                    class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:text-gray-400 dark:hover:text-gray-100 dark:focus:ring-offset-gray-800"
-                >
-                    Already registered?
-                </Link>
-
+            <div class="pt-2">
                 <PrimaryButton
-                    class="ms-4"
-                    :class="{ 'opacity-25': form.processing }"
+                    class="w-full"
+                    :class="{ 'opacity-50 cursor-not-allowed': form.processing }"
                     :disabled="form.processing"
                 >
-                    Register
+                    Criar minha conta
                 </PrimaryButton>
+            </div>
+
+            <div class="text-center pt-4 border-t border-white/5">
+                <p class="text-sm text-slate-400">
+                    Já possui uma conta?
+                    <Link
+                        :href="route('login')"
+                        class="font-bold text-blue-400 hover:text-blue-300 transition-colors ml-1"
+                    >
+                        Entrar agora
+                    </Link>
+                </p>
             </div>
         </form>
     </GuestLayout>
